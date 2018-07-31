@@ -78,9 +78,9 @@ The MIG IP is the memory controller used for Xilinx designs and interfaces betwe
 Please wait for the files to be generated and you can see the resultant files in the IP Source window of Project Manager
 
 ### XADC Temperature Sensor
-The XADC Temperature Sensor is used to monitor the board's temperature and periodically send data across the UART to ensure the board is alive.  A sample 
+The XADC Temperature Sensor is used to monitor the board's temperature and periodically send data across the UART to ensure the board is alive. 
 
-Basic
+Basic:
 * Search for "XADC Wizard" and double click to start configuring the IP
 * Interface Options: DRP
 * Timing Mode: Continuous
@@ -90,6 +90,7 @@ Basic
 
 ADC Setup:
 * Channel Averaging: 16
+
 Alarms:
 * Use defaults
 
@@ -102,8 +103,47 @@ Please compare the summary to the following image to ensure the IP has been conf
 Please wait for the files to be generated and you can see the resultant files in the IP Source window of Project Manager
 
 ### UART FIFO
+A FIFO is used to buffer the solution data due to the slower rate of the UART interface.  This also allows the equihash core to run at a different frequency then the UART interface itself.  If a single clock domain is used for the UART core and design, a "Common Clock Block RAM" may be used since no cross clock domain is required. The _comm_uart.comm_clk_frequency & baud_rate_ parameter in Hz & bps can be set before compile if a different input clock is used by modifying _equihash_top_.
+
+* Search for "FIFO Generator (13.2)" and double click to start configuring the IP
+* Component Name: uart_fifo
+
+Basic:
+* Interface Type: Native
+* Fifo Implementation: Independent Clocks Block RAM
+* Synchronization Stages: 2
+
+Native Ports:
+* Write Width: 32
+* Write Depth: 1024
+* Read Width: 32
+* Output Registers: Checked
+* Reset Pin: Unchecked
+
+Please compare the summary to the following image to ensure the IP has been configured properly:
+
+**IMAGE wiki_uart_fifo_summary.png**
+
+* Generate Out of Context per IP
+
+Please wait for the files to be generated and you can see the resultant files in the IP Source window of Project Manager
 
 ## Adding Source
+The next step involves adding all of the RTL needed to finally compile the design. It is recommended that the user understand the general blocks below which can be found in the [Aion FPGA Architecture](https://github.com/aionnetwork/EpicAionFPGAMiner/blob/master/doc/arch/AION%20FPGA%20Architecture.pdf).  
+
+From the Project Manager->Sources Window, right click to "Add Sources".  The files needed to compile the design are listed below.
+
+* [blake2b (4 Files)](../../tree/master/src/rtl/blake2b)
+* [collision (2 Files)](../../tree/master/src/rtl/collision)
+* [equihash_state (2 Files)](../../tree/master/src/rtl/equihash_state)
+* [equihash_top (1 File)](../../tree/master/src/rtl/equihash_top)
+* [misc (2 Files)](../../tree/master/src/rtl/misc)
+* [radix (2 Files)](../../tree/master/src/rtl/radix)
+* [uart (3 Files)](../../tree/master/src/rtl/uart)
+* [equihash.v](../../tree/master/src/rtl/equihash.v)
+* [equihash_defines.v](../../tree/master/src/rtl/equihash_defines.v)
+
+Upon completion, the Project Manager will refresh and ensure all modules are present and the design is ready for Synthesis.  Note that the 3 Xilinx IP (MIG, XADC, FIFO) must be generated in order for the design to elaborate correctly.
 
 ## Synthesis
 
