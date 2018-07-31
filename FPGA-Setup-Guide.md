@@ -131,7 +131,10 @@ Please wait for the files to be generated and you can see the resultant files in
 ## Adding Source
 The next step involves adding all of the RTL needed to finally compile the design. It is recommended that the user understand the general blocks below which can be found in the [Aion FPGA Architecture](https://github.com/aionnetwork/EpicAionFPGAMiner/blob/master/doc/arch/AION%20FPGA%20Architecture.pdf).  
 
-From the Project Manager->Sources Window, right click to "Add Sources".  The files needed to compile the design are listed below.
+From the menu File->Add Sources to bring up the wizard to add the 
+* Add or create design sources
+* Add Files or Add Directories can be used to select the files listed below
+* Copy sources into Project: Can be checked if a local copy is desired in the Project folder which can be modified directly
 
 * [blake2b (4 Files)](../../tree/master/src/rtl/blake2b)
 * [collision (2 Files)](../../tree/master/src/rtl/collision)
@@ -146,13 +149,50 @@ From the Project Manager->Sources Window, right click to "Add Sources".  The fil
 Upon completion, the Project Manager will refresh and ensure all modules are present and the design is ready for Synthesis.  Note that the 3 Xilinx IP (MIG, XADC, FIFO) must be generated in order for the design to elaborate correctly.
 
 ## Synthesis
+Proceed with Synthesis which generally takes a couple of minutes to half an hour depending on machine memory.  Once completed the "Open Synthesized Design" can be loaded for further inspection.  Items like Power, Utilization and Schematic view can be inspected as this time.
 
-### Debug Bus (ILA)
+* Review timing and Critical Warnings by invoking the "Report Timing Summary"
+* Ensure timing is met or close to it so that Implemntation can close timing. The default strategy suffices for the KC705 board but other parts may vary.
+
+### Debug Probes (Optional)
+Optionally we can click on "Set up Debug" in the "Open Synthesized Design" list to create the Xilinx Integrated Logic Analyzer (ILA).  This allows us to trigger on signals to see the internal status of the design similar to simulation.
+Some interesting signals are listed below for curious minds.
+
+mig_7_series_0:
+* [MIG Native Interface (Page 89)](https://www.xilinx.com/support/documentation/ip_documentation/ug586_7Series_MIS.pdf)
+* app_rdy, app_cmd, app_en, app_addr, app_wdf_wren, app_wdf_data, app_rd_data_valid, app_rdata
+
+equihash_top:
+* start/done signals (UART, blake2b, radix, collision)
+
+equihash_top/equihash/blake2b:
+* blake2b_state
+
+equihash_top/equihash/radix:
+* radix_rstate, radix_wstate
+
+equihash_top/equihash/equihash_state:
+* stage (0 to 9)
+* state (0,1,2,3)
+
+equihash_top/equihash/collision:
+* collision_found, collision_rstate
+* binarysearch_rstate, bsleaf, bsleafq
 
 ## Implementation
+Once synthesis results have been reviewed and debug probes have been added, we can move onto "Run Implementation" in Project Manager.  Ensure to save constraints from the debug  probes if they were added/updated. This step takes quite a bit longer so it might be good time to grab a beverage/snack. Routing, more optimization and placement are done in this process taking the synthesized netlist and converting into physical elements on the FPGA.
+
+Once completed the "Open Implemented Design" can be loaded for further inspection.  Items like Power, Utilization and Schematic view can be inspected as this time again for a more accurate analysis.  Review timing, and critical warnings from Opt & Place Design as a final check.
 
 ## Generate Bitstream
+The last step is to create a bitstream to program the FPGA.  If everything above went well, this step should take a few minutes and the final *.bit output will be generated for programming to the board.
 
 ## Program & Debug 
+* Ensure your board is powered up
+* Ensure the JTAG cable and UART cable are connected
+* Open up Hardware Manager in the Project Manager
+* Program the device, refresh the device if probes were added to see the ILA window
+* Open up your favourite terminal program to see temperature readings 
+* Set triggers if probes were added to see the board in action
+* Following the [AION FPGA Communication](https://github.com/aionnetwork/EpicAionFPGAMiner/blob/master/doc/arch/AION%20FPGA%20Communication.pdf) if manually passing data over UART is desired or move onto the simple Python miner
 
->> Benchmark: 2sol / 250M with 12% resource occupied
