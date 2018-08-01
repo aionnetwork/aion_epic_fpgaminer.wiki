@@ -13,3 +13,6 @@ Debit/Credit counters were added to all modules that require reading of memory (
 
 The Xilinx Native interface for writes contains a FIFO and multiple cores should not be able to saturate this buffer hence keeping track of outstanding writes is not warranted.
 
+## Work buffering
+Using the equihash_state_done output of _equihash.v_ we can send a UART packet to notify that a job has been completed.  Knowing this we can create multiple input buffers to queue up jobs.  This change would need to modify the equihash_state machine to check for outstanding work as well as modifying the UART to send a notification packet.
+
