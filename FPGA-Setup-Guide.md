@@ -37,7 +37,7 @@ Startup Xilinx Vivado and create a new project (File->New Project).
 * Default Part: Please select your FPGA carefully ensuring part number and speed grade are correct.  For the KC705, the board is listed under the "boards" tab.
 * Click Finish to generate the project
 
-**INSERT IMAGE to wiki_new_project.png**
+![New Project](https://github.com/aionnetwork/aion_epic_fpgaminer/blob/master/doc/img/wiki/wiki_new_project.PNG)
 
 ## Adding Xilinx IP
 
@@ -73,7 +73,7 @@ The MIG IP is the memory controller used for Xilinx designs and interfaces betwe
 * Accept memory model simulation generation
 * Generate Out of Context per IP
 
-**IMAGE wiki_mig_generate.png**
+![MIG Generate](https://github.com/aionnetwork/aion_epic_fpgaminer/blob/master/doc/img/wiki/wiki_mig_generate.PNG)
 
 Please wait for the files to be generated and you can see the resultant files in the IP Source window of Project Manager
 
@@ -96,7 +96,7 @@ Alarms:
 
 Please compare the summary to the following image to ensure the IP has been configured properly:
 
-**IMAGE wiki_xadc_configuration.png**
+![XADC Summary](https://github.com/aionnetwork/aion_epic_fpgaminer/blob/master/doc/img/wiki/wiki_xadc_summary.PNG)
 
 * Generate Out of Context per IP
 
@@ -122,7 +122,7 @@ Native Ports:
 
 Please compare the summary to the following image to ensure the IP has been configured properly:
 
-**IMAGE wiki_uart_fifo_summary.png**
+![UART FIFO Summary](https://github.com/aionnetwork/aion_epic_fpgaminer/blob/master/doc/img/wiki/wiki_uart_fifo_summary.PNG)
 
 * Generate Out of Context per IP
 
