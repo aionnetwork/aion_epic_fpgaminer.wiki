@@ -2,10 +2,10 @@ Welcome to the EpicAionFPGAMiner wiki!
 
 The following pages are currently in progress:
 
-- Testbench description
+- [How to Build the FPGA](https://github.com/aionnetwork/EpicAionFPGAMiner/wiki/FPGA-Setup-Guide)
 
-- How to build the FPGA
+- [Testbench Overview](https://github.com/aionnetwork/EpicAionFPGAMiner/wiki/Testbench-Overview)
 
-- Python Miner
+- Simple Python Miner
 
-- Design Changes
+- Design Changes & Considerations
